@@ -1,0 +1,320 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,geometry,booktabs}
+\usepackage{xcolor,fancyhdr,titlesec,enumitem}
+\usepackage{hyperref}
+\geometry{left=1.05in,right=1.05in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=19pt,footskip=30pt}
+\definecolor{ink}{HTML}{123E50}
+\definecolor{rust}{HTML}{994123}
+\definecolor{slate}{HTML}{435E6C}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Rational relations among the frequencies of the periodic Klein-Gordon lattice at unit mass},
+pdfauthor={Nicholas Perry},pdfsubject={Mathematical physics and Hamiltonian lattices}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{ink}Resonances of the Klein--Gordon lattice}
+\fancyhead[R]{\small\scshape\color{ink}N. Perry}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection.}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection.}{.5em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+\newtheoremstyle{paper}{7pt plus 1pt}{6pt plus 1pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\N}{\operatorname{N}}
+\newcommand{\M}{\operatorname{M}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\note}{\par\medskip\noindent{\small\textit{Preparation.} AI assistance was used for mathematical development, drafting and verification. This is a research draft for independent review.}\par}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\arx}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1pt}
+\setlist{leftmargin=1.9em,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlength{\emergencystretch}{1em}
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Rational relations among the frequencies of the\\[3pt] periodic Klein--Gordon lattice at unit mass\par}
+\vspace{9pt}
+{\large Nicholas Perry\par}
+\vspace{3pt}
+{\small Independent researcher, Council Bluffs, Iowa, USA\\
+\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006-4412-4445}\quad$\cdot$\quad 26 December 2026}
+\end{center}
+\begin{abstract}
+For every period $N$, the distinct linear frequencies of the unit-mass discrete Klein--Gordon lattice are linearly independent over $\Q$, with just one exception. If $3\mid N$, then the frequency at $N/3$ is twice the zero-mode frequency, and this generates all relations. In particular, two sums with the same number of frequencies coincide only when their frequency multisets agree. This proves the frequency statement underlying Christov's fourth-order resonance calculation, without imposing a momentum constraint. The proof uses Galois sign changes, reduction modulo $2$ and $4$ in cyclotomic rings, and relative norms.
+\end{abstract}
+
+\section{The resonance question}
+The periodic equation $\ddot q_j=q_{j-1}-3q_j+q_{j+1}$, with $j$ taken modulo $N$, is the linearization at zero of the discrete Klein--Gordon chain with unit on-site and nearest-neighbour coefficients. Its Fourier modes have positive frequencies
+\begin{equation}\label{eq:omega}
+ \omega_k=\sqrt{1+4\sin^2(\pi k/N)}
+          =\sqrt{3-2\cos(2\pi k/N)},\qquad k\in\Z/N\Z.
+\end{equation}
+The equalities $\omega_j=\omega_k$ are exactly $j\equiv\pm k\pmod N$. The index $0$ denotes the spatially constant mode, with $\omega_0=1$.
+
+Christov \cite[Section 2, Assertion and Remark 2 after (17)]{C} asks whether $\omega_a+\omega_b=\omega_c+\omega_d$ forces equality of the two frequency pairs, up to the symmetry $k\mapsto -k$. The article reports numerical evidence and leaves the proof open. The literal tuple assertion is false without independent index reflections. For instance, at $N=8$ the tuple $(1,3,1,3)$ gives equality and has index sum zero modulo $8$, yet cannot be permuted into two opposite pairs. It is trivial at the level of frequencies.
+
+Pistone, Onorato and Chibbaro \cite[eqs.~(13)--(14) and discussion after (17)]{POC} describe the four-wave processes that persist for every value of the mass parameter in $\sqrt{m+4\sin^2(\pi k/N)}$. They also discuss extra resonances at particular masses. The distinction matters in the finite-chain analysis of Pistone et al.~\cite[Section 5.1]{PC}. We fix $m=1$ throughout.
+
+\begin{theorem}\label{th:main}
+For $N\ge1$ put $I_N=\{0,1,\ldots,\lfloor N/2\rfloor\}$. The only rational relations among $(\omega_k)_{k\in I_N}$ are the multiples of
+\begin{equation}\label{eq:exception}
+                   \omega_{N/3}-2\omega_0=0
+\end{equation}
+when $3\mid N$. If $3\nmid N$ these frequencies are linearly independent over $\Q$.
+\end{theorem}
+
+\begin{corollary}\label{cor:equal}
+For any $r\ge1$, an equality $\sum_{j=1}^r\omega_{a_j}=\sum_{j=1}^r\omega_{b_j}$ holds if and only if, after reordering, $b_j\equiv\pm a_j\pmod N$ for each $j$, with independent signs. In particular all nonzero differences between distinct frequency values determine their ordered endpoints.
+\end{corollary}
+\begin{proof}
+Collect coefficients on $I_N$. Their sum is zero, whereas the coefficient sum in \eqref{eq:exception} is $-1$. Thus every collected coefficient vanishes. The assertion about differences follows by moving one term from each side to the other.
+\end{proof}
+
+\section{Sign changes and minimal relations}
+For a root of unity $u$ define
+\[
+             A(u)=3-u-u^{-1},\qquad x(u)=\sqrt{A(u)}>0.
+\]
+Each $A(u)$ is an algebraic integer with all conjugates in $[1,5]$. Each $x(u)$ is a frequency in \eqref{eq:omega} for a suitable period. We work with distinct values of $x$, choosing one of $u,u^{-1}$ for each.
+
+\begin{lemma}\label{lem:two}
+Two distinct such values have rational ratio only if the pair is $\{1,2\}$.
+\end{lemma}
+\begin{proof}
+Write $x(u)/x(w)=a/b$ in lowest terms with $a>b>0$. Then
+\[
+                  X=A(u)/a^2=A(w)/b^2
+\]
+is an algebraic integer by B\'ezout's identity for $a^2,b^2$. Every conjugate lies in $[1/b^2,5/a^2]$. If $a\ge3$, its norm is strictly between $0$ and $1$, which is impossible. Thus $a=2,b=1$. All conjugates of $X-1$ lie in $[0,1/4]$, so the norm vanishes and $X=1$.
+\end{proof}
+
+A rational relation with nonzero coefficients is \emph{minimal} if no nonempty proper subset of its support is rationally dependent. To prove Theorem~\ref{th:main} it suffices to exclude every minimal relation on at least three distinct frequencies. Indeed, when $3\mid N$ one can first eliminate $\omega_{N/3}=2$ using \eqref{eq:exception}. In the remaining list a dependence would have a minimal support, and Lemma~\ref{lem:two} excludes a support of size two.
+
+Suppose henceforth that a minimal relation on at least three distinct values exists, indexed by a set $S$ of roots of unity. Use the smallest common period of the roots in this relation,
+\[
+ n=\operatorname{lcm}_{u\in S}\ord(u)=2^e m,\qquad m\ \text{odd},\qquad
+ K=\Q(\zeta_n),\qquad F=\Q(\zeta_m),
+\]
+where $\zeta_j=\exp(2\pi i/j)$. The choice of $n$ will control the primes that can ramify.
+
+\begin{lemma}[Sign changes]\label{lem:square}
+For all $u,w\in S$, the product $A(u)A(w)$ is a square in $K$.
+\end{lemma}
+\begin{proof}
+The field $L=K(x(u):u\in S)$ is a splitting field over $K$. Each $\sigma\in\Gal(L/K)$ changes some of the signs of the frequencies. Subtracting the transformed relation from the original gives a relation on just the entries whose signs changed. By minimality either all signs change or none do. Thus every $x(u)x(w)$ is fixed and belongs to $K$.
+\end{proof}
+
+\paragraph{Cyclotomic conventions.}
+We use the standard facts $\OO_{\Q(\zeta_d)}=\Z[\zeta_d]$ and that primes not dividing $d$ are unramified in $\Q(\zeta_d)$ \cite[Chapter 2]{W}. A square root in a number field of an algebraic integer is integral. All congruences are in the indicated ring of integers. Since $m$ is odd, $\OO_F/2\OO_F$ is a product of finite fields. In particular,
+\begin{equation}\label{eq:mod4}
+ D\equiv y^2\pmod 2,\quad D\text{ a square in } F
+       \quad\Longrightarrow\quad D\equiv y^2\pmod 4
+       \qquad(D,y\in\OO_F).
+\end{equation}
+Indeed a square root must equal $y$ modulo $2$ by injectivity of squaring, and $(y+2b)^2\equiv y^2\pmod4$. Reduction at any prime above $2$ is injective on roots of odd order in $F$, since $T^m-1$ remains separable. Thus $v+v^{-1}$ for $v^m=1$ reduces to $0$ exactly for $v=1$, and to $1$ exactly for $\ord(v)=3$. Equality of two such traces after reduction determines the roots up to inversion, by the quadratic equation for a root with given trace.
+
+\section{Periods with at most one factor of two}\label{sec:odd}
+Suppose $e\le1$, so $K=F$. Every $u\in S$ can be written uniquely as $v^2$ or $-v^2$ with $v^m=1$. Put $s=v+v^{-1}$. The two possibilities are
+\begin{equation}\label{eq:types}
+ A_+(s)=5-s^2\quad (u=v^2),\qquad
+ A_-(s)=1+s^2\quad (u=-v^2).
+\end{equation}
+Both reduce to $(1+s)^2$ modulo $2$. If $\ord(v)=3$, the two radicands are $4,2$ respectively. The radicand $2$ is impossible in our relation, since its valuation at any prime above $2$ is odd and every other distinct radicand has even valuation, contradicting Lemma~\ref{lem:square}. If $4$ occurs, every radicand is a square in $F$. By \eqref{eq:mod4} comparison with $(1+s)^2$ forces $s(s+1)=0$ for $A_+$ or $s=0$ for $A_-$ modulo $2$. The only possible frequencies are then $1,2,\sqrt5$, which cannot support a minimal relation of size at least three.
+
+Now every $1+s$ is invertible modulo $2$. Define, in $\OO_F/2\OO_F$,
+\[
+            \delta_+(s)=\frac{s}{1+s},\qquad
+            \delta_-(s)=\frac{s}{(1+s)^2}.
+\]
+For two entries $A_\epsilon(s)$ and $A_\eta(t)$, the product is a square by Lemma~\ref{lem:square}. Comparing it modulo $4$ with $(1+s)^2(1+t)^2$ gives
+\begin{equation}\label{eq:delta}
+                       \delta_\epsilon(s)=\delta_\eta(t).
+\end{equation}
+Indeed $(A_\epsilon(s)-(1+s)^2)/2$ reduces to $s(1+s)$ or $s$ respectively. Expand the product modulo $4$, divide the difference by $2$, then divide modulo $2$ by the invertible $(1+s)^2(1+t)^2$.
+
+There can be at most one distinct $+$ entry, since $s/(1+s)$ determines $s$ modulo $2$. Two distinct $-$ entries must satisfy $(s+t)(1+st)=0$ modulo $2$. The factor $s+t$ is nonzero at every prime over $2$, since otherwise the entries coincide. Hence $st=1$ modulo $2$, which also precludes a third distinct $-$ entry.
+
+\begin{lemma}\label{lem:five}
+Suppose $v,w$ have odd order, $v\ne w^{\pm1}$, and
+\[
+                 (v+v^{-1})(w+w^{-1})\equiv1\pmod 2.
+\]
+Then $v,w$ both have order five.
+\end{lemma}
+\begin{proof}
+Neither root is $1$. Set $a=vw$ and $b=v/w$. The five distinct roots
+\[
+                         1,\ a,\ a^{-1},\ b,\ b^{-1}
+\]
+sum to zero modulo $2$. Put $d=\operatorname{lcm}(\ord(a),\ord(b))$. The congruence holds already in $\Z[\zeta_d]$, since the sum divided by $2$ is integral and belongs to $\Q(\zeta_d)$.
+
+Take the largest prime $p\mid d$, and write $d=p^j h$ with $p\nmid h$. Group the terms by the exponent of $\xi=\zeta_{p^j}$ modulo $p$, writing their sum as
+$\sum_{\ell=0}^{p-1} C_\ell \xi^\ell$, with coefficients in $\Z[\zeta_{d/p}]$. At least two groups occur, since the term $1$ is present and some term has order divisible by $p^j$.
+
+For $j\ge2$, the degree of $\xi$ over $\Q(\zeta_{d/p})$ is $p$, so its powers through $p-1$ are an integral basis over $\Z[\zeta_{d/p}]$. Indeed adjoining $\xi$ gives the full ring $\Z[\zeta_d]$, and $\xi^p$ is in the base. Thus each $C_\ell$ vanishes modulo $2$. For $j=1$ the same reasoning gives a basis through $p-2$, with sole relation $1+\xi+\cdots+\xi^{p-1}=0$, so all $C_\ell$ are equal modulo $2$. If one group is empty they all vanish.
+
+A nonempty vanishing group needs at least three terms by injectivity of reduction on distinct odd-order roots. Two such groups cannot fit among five terms. Thus $j=1$ and every group occurs, so $p\le5$. If $p=3$, then $d=3$ by maximality of $p$, too small for five distinct terms. Hence $p=5$ and the groups are singletons. Their coefficients reduce to the coefficient $1$ of the zeroth group, so they are all $1$. Thus $a,b$ are fifth roots, and $v^2=ab$, $w^2=a/b$ give the claim.
+\end{proof}
+
+At least three entries require two $-$ entries and one $+$ entry. By Lemma~\ref{lem:five}, each $-$ trace satisfies $s^2+s+1=0$ modulo $2$ (divide the fifth cyclotomic equation by $v^2$). Hence $\delta_-(s)=1$, impossible for $\delta_+(t)$. This excludes $e\le1$.
+
+\section{Periods divisible by four}\label{sec:even}
+Let $e\ge2$, $z=\zeta_{2^e}$ and $r=2^{e-1}$. Call $u\in S$ \emph{maximal} if $2^e\mid\ord(u)$. There is at least one maximal root by the definition of $n$. We have $K=F(z)$ and
+\begin{equation}\label{eq:ring}
+ \OO_K/2\OO_K \simeq (\OO_F/2\OO_F)[Z]/(Z^r-1),\qquad z\longleftrightarrow Z.
+\end{equation}
+Indeed $z^r=-1$, the relative degree is $r$, and $\OO_K=\OO_F[z]$. Since $r$ is even, squaring a polynomial in \eqref{eq:ring} gives only even exponents, including after reduction to degree less than $r$.
+
+\begin{lemma}\label{lem:maximal}
+At most two distinct frequencies in the relation can come from maximal roots.
+\end{lemma}
+\begin{proof}
+Write $u=q z^a$ with $q^m=1$ and $a$ odd. The trace $u+u^{-1}$ has only odd exponents in \eqref{eq:ring}. For two maximal roots $u,w$ the odd part of the square $A(u)A(w)$ must vanish, giving
+\[
+                      u+u^{-1}\equiv w+w^{-1}\pmod2.
+\]
+If $e\ge3$, the two exponents $a,-a$ are distinct modulo $r$. The equality determines them up to interchange and determines their coefficients $q,q^{-1}$ by injectivity of reduction on odd-order roots. Thus $w=\pm u^{\pm1}$, since $z^r=-1$. For $e=2$ the sole odd coefficient is $q+q^{-1}$ modulo $2$, which determines $q$ up to inversion and gives the same conclusion. Only the two values $x(u),x(-u)$ can occur.
+\end{proof}
+
+We therefore have a maximal $u$ and a nonmaximal $w$. Set $A=A(u)$, $B=A(w)$, and take $h\in K$ with $h^2=AB$. Let $\tau$ be the involution sending $z$ to $-z$ over $F_0=F(z^2)$. Since $\tau u=-u$ and $\tau w=w$,
+\begin{equation}\label{eq:norm}
+         \left(\frac{h\,\tau h}{B}\right)^2
+         = A\,\tau A=7-u^2-u^{-2}\qquad\text{in }F_0.
+\end{equation}
+
+\begin{lemma}\label{lem:pure}
+Every maximal root in the relation has order exactly $2^e$.
+\end{lemma}
+\begin{proof}
+Let $c_0=3$ and $c_{j+1}=c_j^2-2$, so every $c_j\equiv3\pmod4$. From \eqref{eq:norm}, and then by taking consecutive relative norms, we get
+\[
+    c_j-u^{2^j}-u^{-2^j}
+             \quad\text{a square in }F(z^{2^j}),\qquad 1\le j\le e-1 .
+\]
+In each step the quadratic involution negates $u^{2^j}$, giving precisely the recursion for $c_j$. At the last step $u^{2^{e-1}}=-q$ for an odd-order root $q\in F$. Write $q=v^2$ with $v$ of odd order and $s=v+v^{-1}$. The resulting square in $F$ is
+\[
+                 c_{e-1}+q+q^{-1}=c_{e-1}-2+s^2
+                       \equiv 1+s^2\pmod4.
+\]
+By \eqref{eq:mod4} this is congruent to $(1+s)^2$ modulo $4$. Hence $s=0$ modulo $2$, so $v=1$. The odd part of the order of $u$ is therefore trivial.
+\end{proof}
+
+\subsection{The case \texorpdfstring{$e\ge3$}{e at least 3}}
+For each nonmaximal $w$, its $B$ has only even exponents in \eqref{eq:ring}. Since $AB$ is a square, its odd part gives
+\[
+                              B(u+u^{-1})=0\pmod2.
+\]
+Here $u+u^{-1}$ is nonzero in \eqref{eq:ring}, by the two distinct exponents in the proof of Lemma~\ref{lem:maximal}. Thus $B$ is a nonunit modulo $2$ and vanishes at some prime over $2$. In the residue field $z$ becomes $1$, so the odd-order component $b$ of $w$ satisfies $1+b+b^{-1}=0$ there. It follows that $\ord(b)=3$. By Lemma~\ref{lem:pure} all maximal roots have pure power-of-two order. Thus $m=3$ and $K$ is unramified outside $2,3$.
+
+On the other hand, put $H=7-u^2-u^{-2}$ and $E=\Q(u^2+u^{-2})$. Since $u^2$ has order $2^{e-1}$,
+\begin{equation}\label{eq:norm2}
+                         \N_{E/\Q}(H)=c_{e-2}.
+\end{equation}
+Indeed successive norms in the real cyclotomic tower replace $c-v-v^{-1}$ by $c^2-2-v^2-v^{-2}$ as the order of $v$ drops from $2^j$ to $2^{j-1}$ for $j\ge3$. The involution sends the trace to its negative and the field degree drops from $2^{j-2}$ to $2^{j-3}$. The tower ends at $\ord(v)=4$, where the trace is zero. For $e=3$ this simply reads $H=7$.
+
+Now $c_{e-2}>0$ is $3$ modulo $4$ and prime to $3$, since $c_1=7$ and the recurrence keeps the subsequent terms nonzero modulo $3$. It has a prime divisor $p>3$ to an odd power. By \eqref{eq:norm2}, $H$ has odd valuation at some prime of $E$ over $p$. This valuation stays odd in $K$, since $p$ is unramified there. This contradicts \eqref{eq:norm}.
+
+\subsection{The case \texorpdfstring{$e=2$}{e equal to 2}}
+The maximal roots are $\pm i$, giving the single frequency $\sqrt3$. For every nonmaximal $w$, $B=A(w)$ lies in $F$ and $3B$ is a square in $F(i)$. Writing a square root as $b+ci$ with $b,c\in F$ gives $bc=0$. Hence one of $3B,-3B$ is a square in $F$.
+
+Use \eqref{eq:types} for $B$. Since $3\equiv-1\pmod4$, one of $B,-B$ must be congruent to $(1+s)^2$ modulo $4$ by \eqref{eq:mod4}. The four differences, divided by $2$ and reduced modulo $2$, are
+\[
+\begin{array}{c|cc}
+ & (B-(1+s)^2)/2 & (-B-(1+s)^2)/2\\\hline
+ B=5-s^2 & s(s+1)& 1+s \\
+ B=1+s^2 & s & 1+s+s^2 .
+\end{array}
+\]
+For $s=0$ or $1$ in a residue field, $v$ has order $1$ or $3$, respectively. For $1+s+s^2=0$ it has order $5$, as follows by multiplying by $v^2$ and using injectivity of reduction. Order five occurs only in the second row, which excludes $s=1$ modulo two. Consequently the nonmaximal frequencies belong to
+\[
+               \left\{1,2,\sqrt5,
+                \sqrt{(5+\sqrt5)/2},\sqrt{(5-\sqrt5)/2}\right\}.
+\]
+These all lie in $\Q(\zeta_{20})$, since the last two are $2\sin(2\pi/5)$ and $2\sin(\pi/5)$. The field cannot contain $\sqrt3$, since it is unramified at $3$ whereas $\Q(\sqrt3)$ ramifies there. Thus the maximal frequency cannot be a rational linear combination of the others. This last contradiction proves Theorem~\ref{th:main}.
+
+\section{Consequences for finite chains}
+For the four-wave condition one often imposes conservation of wave number modulo $N$ in addition to frequency equality. The two conditions together give the following list.
+\begin{corollary}\label{cor:momentum}
+Suppose $a+b\equiv c+d\pmod N$ and $\omega_a+\omega_b=\omega_c+\omega_d$. Either $\{a,b\}=\{c,d\}$ as multisets modulo $N$, or $N$ is even and, after swapping $c,d$ if necessary,
+\[
+              (c,d)\equiv(-a,-b)\pmod N,\qquad
+              a+b\equiv N/2\pmod N .
+\]
+Both types satisfy the two conditions.
+\end{corollary}
+\begin{proof}
+Corollary~\ref{cor:equal} gives $c\equiv\pm a$ and $d\equiv\pm b$ after reordering. With only one minus sign, the corresponding index must equal its negative. With two minus signs we obtain $2(a+b)\equiv0$. If $a+b\equiv0$, negation interchanges the two indices. The only other possibility is the stated even-period case. The converse follows directly.
+\end{proof}
+The second family includes the pairing-off processes of \cite[eq.~(5.3)]{PC}. They can change mode indices while preserving the frequency multiset. The two families overlap at $\{0,N/2\}$ for even $N$. The other fourth-order pattern, one frequency against three, is impossible since $\sqrt5<3$.
+
+For an equality of $r$ frequencies against $s$ with $r>s$, Theorem~\ref{th:main} forces $3\mid N$. After cancelling equal frequencies across the two sides, the longer side consists of $2(r-s)$ copies of $\omega_0$ and the shorter of $r-s$ copies of $\omega_{N/3}$. Indeed the coefficient sum on the left minus the right is $r-s$, which fixes the multiple of \eqref{eq:exception}. For instance a four-against-two resonance with wave-number conservation must therefore have the four zero modes against $N/3$ and $-N/3$. This is an identity among linear frequencies. The presence of an actual interaction also requires a nonvanishing coupling coefficient.
+
+\subsection{Checking individual periods with odd primes}
+The companion script \texttt{check\_kg.py} provides a separate finite test for 24 representative periods. It uses Lemmas~\ref{lem:two} and~\ref{lem:square} and avoids the case analysis in Sections~3 and~4. Delete the frequency at $N/3$ if present, and work with indices $0\le k\le N/2$. For any remaining group of indices divide them and the period by their common divisor. Write $n$ for the reduced period.
+
+Choose an odd prime $p\equiv1\pmod n$ and an element $z$ of order $n$ in $\mathbf F_p$. Reduction by $\zeta_n\mapsto z$ sends algebraic integers in $K=\Q(\zeta_n)$ to $\mathbf F_p$. If none of the radicands reduces to zero, split the indices by whether $3-z^k-z^{-k}$ is a square. By Lemma~\ref{lem:square}, a minimal dependence lies entirely on one side. This remains true if its own period is smaller, since a square in the smaller field is still a square in $K$. Repeat on the two groups. When every group has at most two members, Lemma~\ref{lem:two} certifies independence. Failure to find a split would be inconclusive.
+
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+Period & Rational rank & Splits & Largest prime used\\\midrule
+8 & 5 & 2 & 17\\
+24 & 12 & 7 & 73\\
+120 & 60 & 37 & 601\\
+251 & 126 & 82 & 503\\
+512 & 257 & 164 & 7681\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section{A separation bound for unequal sums}
+Consider a difference of two equally long sums with distinct frequency multisets. After collecting terms write it as $S=\sum_{j=1}^s c_j x_j$, where the $x_j$ are distinct frequencies, all $c_j$ are nonzero integers and $\sum c_j=0$. In particular $s\ge2$. Put $T=\Q(\zeta_N+\zeta_N^{-1})$ and $D=2^{s-1}[T:\Q]$. Then
+\[
+             |S|\ \ge\ \left(\frac{5D}{D-1}\sum_{j=1}^s c_j^2\right)^{-(D-1)/2}.
+\]
+Indeed, form the product of $\sum_j\epsilon_j c_j x_j$ over all sign patterns with $\epsilon_1=1$. No factor vanishes. Otherwise Theorem~\ref{th:main} would force two coefficients with absolute values in ratio $2:1$, impossible with zero coefficient sum on that support. The product is an integer polynomial in the $x_j^2$ by invariance under each sign change, including the first since $2^{s-1}$ is even. Its norm from $T$ is a nonzero integer. At each embedding take the positive square roots of the images of $x_j^2$. Averaging squares over the signs cancels cross terms, giving at most $5\sum_j c_j^2$. Hence the $D$ factors in the norm include $S$ and have total squared magnitude at most $5D\sum_j c_j^2$. Applying arithmetic--geometric mean to the other $D-1$ squares gives the bound. This estimate is coarse and makes no prediction of a thermalization time.
+
+\note
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{C} O. Christov.
+Near-integrability of periodic Klein--Gordon lattices.
+\emph{Symmetry} \textbf{11} (2019), 475.
+\doi{10.3390/sym11040475}. See also \arx{1902.03903}, Remark 2 following (2.11).
+\bibitem{POC} L. Pistone, M. Onorato and S. Chibbaro.
+Thermalization in the discrete nonlinear Klein--Gordon chain in the wave-turbulence framework.
+\emph{EPL} \textbf{121} (2018), 44003.
+\doi{10.1209/0295-5075/121/44003}.
+\bibitem{PC} L. Pistone, S. Chibbaro, M. D. Bustamante, Y. V. Lvov and M. Onorato.
+Universal route to thermalization in weakly-nonlinear one-dimensional chains.
+\emph{Mathematics in Engineering} \textbf{1} (2019), 672--698.
+\doi{10.3934/mine.2019.4.672}.
+\bibitem{W} L. C. Washington.
+\emph{Introduction to Cyclotomic Fields}, 2nd ed.
+Graduate Texts in Mathematics 83, Springer, 1997.
+\end{thebibliography}
+\endgroup
+\end{document}
