@@ -75,7 +75,7 @@ The equalities $\omega_j=\omega_k$ are exactly $j\equiv\pm k\pmod N$. The index 
 
 Christov \cite[Section 2, Assertion and Remark 2 after (17)]{C} asks whether $\omega_a+\omega_b=\omega_c+\omega_d$ forces equality of the two frequency pairs, up to the symmetry $k\mapsto -k$. The article reports numerical evidence and leaves the proof open. The literal tuple assertion is false without independent index reflections. For instance, at $N=8$ the tuple $(1,3,1,3)$ gives equality and has index sum zero modulo $8$, yet cannot be permuted into two opposite pairs. It is trivial at the level of frequencies.
 
-Pistone, Onorato and Chibbaro \cite[eqs.~(13)--(14) and discussion after (17)]{POC} describe the four-wave processes that persist for every value of the mass parameter in $\sqrt{m+4\sin^2(\pi k/N)}$. They also discuss extra resonances at particular masses. The distinction matters in the finite-chain analysis of Pistone et al.~\cite[Section 5.1]{PC}. We fix $m=1$ throughout.
+Pistone, Onorato and Chibbaro \cite[eqs.~(13)--(14) and discussion after (17)]{POC} describe the four-wave processes that persist for every value of the mass parameter $\mu$ in $\sqrt{\mu+4\sin^2(\pi k/N)}$. They also discuss extra resonances at particular masses. The distinction matters in the finite-chain analysis of Pistone et al.~\cite[Section 5.1]{PC}. We fix $\mu=1$ throughout.
 
 \begin{theorem}\label{th:main}
 For $N\ge1$ put $I_N=\{0,1,\ldots,\lfloor N/2\rfloor\}$. The only rational relations among $(\omega_k)_{k\in I_N}$ are the multiples of
@@ -157,9 +157,9 @@ Indeed $(A_\epsilon(s)-(1+s)^2)/2$ reduces to $s(1+s)$ or $s$ respectively. Expa
 There can be at most one distinct $+$ entry, since $s/(1+s)$ determines $s$ modulo $2$. Two distinct $-$ entries must satisfy $(s+t)(1+st)=0$ modulo $2$. The factor $s+t$ is nonzero at every prime over $2$, since otherwise the entries coincide. Hence $st=1$ modulo $2$, which also precludes a third distinct $-$ entry.
 
 \begin{lemma}\label{lem:five}
-Suppose $v,w$ have odd order, $v\ne w^{\pm1}$, and
+Let $v,w\in F$ be roots of unity of odd order with $v\ne w^{\pm1}$. Suppose
 \[
-                 (v+v^{-1})(w+w^{-1})\equiv1\pmod 2.
+                 (v+v^{-1})(w+w^{-1})\equiv1\pmod{2\OO_F}.
 \]
 Then $v,w$ both have order five.
 \end{lemma}
@@ -237,7 +237,7 @@ Indeed successive norms in the real cyclotomic tower replace $c-v-v^{-1}$ by $c^
 Now $c_{e-2}>0$ is $3$ modulo $4$ and prime to $3$, since $c_1=7$ and the recurrence keeps the subsequent terms nonzero modulo $3$. It has a prime divisor $p>3$ to an odd power. By \eqref{eq:norm2}, $H$ has odd valuation at some prime of $E$ over $p$. This valuation stays odd in $K$, since $p$ is unramified there. This contradicts \eqref{eq:norm}.
 
 \subsection{The case \texorpdfstring{$e=2$}{e equal to 2}}
-The maximal roots are $\pm i$, giving the single frequency $\sqrt3$. For every nonmaximal $w$, $B=A(w)$ lies in $F$ and $3B$ is a square in $F(i)$. Writing a square root as $b+ci$ with $b,c\in F$ gives $bc=0$. Hence one of $3B,-3B$ is a square in $F$.
+The unique maximal representative in $S$ is $i$ or $-i$, giving $\sqrt3$. For every nonmaximal $w$, $B=A(w)$ lies in $F$ and $3B$ is a square in $F(i)$. Writing a square root as $b+ci$ with $b,c\in F$ gives $bc=0$. Hence one of $3B,-3B$ is a square in $F$.
 
 Use \eqref{eq:types} for $B$. Since $3\equiv-1\pmod4$, one of $B,-B$ must be congruent to $(1+s)^2$ modulo $4$ by \eqref{eq:mod4}. The four differences, divided by $2$ and reduced modulo $2$, are
 \[
